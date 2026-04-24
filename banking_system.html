@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banking System</title>
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body{
+        background: linear-gradient(135deg,#0f172a,#1e3a8a);
+        color:white;
+        min-height:100vh;
+    }
+
+    header{
+        padding:20px;
+        text-align:center;
+        background:rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        font-size:28px;
+        font-weight:bold;
+        letter-spacing:1px;
+    }
+
+    .container{
+        width:90%;
+        max-width:1000px;
+        margin:40px auto;
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+        gap:25px;
+    }
+
+    .card{
+        background:rgba(255,255,255,0.1);
+        padding:25px;
+        border-radius:20px;
+        box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        backdrop-filter: blur(10px);
+    }
+
+    .card h2{
+        margin-bottom:20px;
+        color:#facc15;
+    }
+
+    input{
+        width:100%;
+        padding:12px;
+        margin:10px 0;
+        border:none;
+        border-radius:10px;
+        outline:none;
+        font-size:16px;
+    }
+
+    button{
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:10px;
+        background:#facc15;
+        color:black;
+        font-weight:bold;
+        cursor:pointer;
+        margin-top:10px;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#fde047;
+        transform:scale(1.03);
+    }
+
+    .balance{
+        font-size:40px;
+        text-align:center;
+        margin-top:20px;
+        color:#4ade80;
+    }
+
+    .transactions{
+        margin-top:20px;
+        max-height:250px;
+        overflow-y:auto;
+    }
+
+    .transactions div{
+        background:rgba(255,255,255,0.08);
+        padding:10px;
+        border-radius:8px;
+        margin-bottom:10px;
+    }
+
+    footer{
+        text-align:center;
+        padding:15px;
+        margin-top:20px;
+        background:rgba(255,255,255,0.08);
+    }
+</style>
+</head>
+<body>
+
+<header>
+    Modern Banking System
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Account Dashboard</h2>
+        <p>Current Balance</p>
+        <div class="balance" id="balance">₹5000</div>
+    </div>
+
+    <div class="card">
+        <h2>Deposit Money</h2>
+        <input type="number" id="depositAmount" placeholder="Enter amount">
+        <button onclick="deposit()">Deposit</button>
+
+        <h2 style="margin-top:30px;">Withdraw Money</h2>
+        <input type="number" id="withdrawAmount" placeholder="Enter amount">
+        <button onclick="withdrawMoney()">Withdraw</button>
+    </div>
+
+    <div class="card">
+        <h2>Transaction History</h2>
+        <div class="transactions" id="transactions">
+            <div>Initial Balance: ₹5000</div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    Banking System Project | HTML + CSS + JavaScript
+</footer>
+
+<script>
+    let balance = 5000;
+
+    function updateBalance(){
+        document.getElementById("balance").innerText = "₹" + balance;
+    }
+
+    function addTransaction(text){
+        const transactionDiv = document.createElement("div");
+        transactionDiv.innerText = text;
+        document.getElementById("transactions").prepend(transactionDiv);
+    }
+
+    function deposit(){
+        let amount = parseInt(document.getElementById("depositAmount").value);
+
+        if(amount > 0){
+            balance += amount;
+            updateBalance();
+            addTransaction("Deposited ₹" + amount);
+            document.getElementById("depositAmount").value = "";
+        } else {
+            alert("Enter valid amount");
+        }
+    }
+
+    function withdrawMoney(){
+        let amount = parseInt(document.getElementById("withdrawAmount").value);
+
+        if(amount > 0 && amount <= balance){
+            balance -= amount;
+            updateBalance();
+            addTransaction("Withdrawn ₹" + amount);
+            document.getElementById("withdrawAmount").value = "";
+        } else {
+            alert("Invalid withdrawal amount");
+        }
+    }
+</script>
+
+</body>
+</html>
